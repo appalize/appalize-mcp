@@ -8,10 +8,23 @@ This is a hosted server. There is nothing to install or run; this repository hol
 | --- | --- |
 | Endpoint | `https://api.appalize.com/api/mcp` |
 | Transport | Streamable HTTP |
-| Authentication | `X-API-Key` header |
+| Authentication | OAuth 2.1 sign-in, or an API key in `X-API-Key` |
 | Tool list | [`/api/mcp/manifest`](https://api.appalize.com/api/mcp/manifest) (no key needed) |
 
+## Connect with OAuth (no key)
+
+Clients that support OAuth, such as Claude.ai custom connectors and ChatGPT, need only the URL:
+
+1. Add a connector with the URL `https://api.appalize.com/api/mcp`.
+2. Sign in to Appalize in the browser window that opens and choose **Full access** or **Read only**.
+3. To disconnect later, open [API → Keys](https://app.appalize.com/api-dashboard) and remove the app under **Connected apps**.
+
+The server supports discovery (RFC 9728 and RFC 8414), dynamic client registration and PKCE. Scopes are `mcp` and `mcp:read`. Neither scope can create or change API keys.
+
 ## Get a key
+
+For clients that take a header instead of OAuth (Claude Code, Cursor, VS Code below):
+
 
 1. Create an account at [app.appalize.com](https://app.appalize.com/register?ref=github-mcp).
 2. Open [Settings → API](https://app.appalize.com/settings#api) and create a key. Give it only the scopes the assistant needs; tools outside those scopes are not listed to it.

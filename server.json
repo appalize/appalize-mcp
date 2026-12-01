@@ -3,11 +3,20 @@
   "name": "io.github.appalize/appalize",
   "title": "Appalize",
   "description": "App Store and Google Play ASO: keywords, rankings, listings, reviews, releases and Apple Ads.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "websiteUrl": "https://www.appalize.com/docs/mcp",
-  "repository": { "url": "https://github.com/appalize/appalize-mcp", "source": "github" },
+  "repository": {
+    "url": "https://github.com/appalize/appalize-mcp",
+    "source": "github"
+  },
   "icons": [
-    { "src": "https://www.appalize.com/assets/favicon/android-chrome-512x512.png", "mimeType": "image/png", "sizes": ["512x512"] }
+    {
+      "src": "https://www.appalize.com/assets/favicon/android-chrome-512x512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
   ],
   "remotes": [
     {
@@ -16,8 +25,8 @@
       "headers": [
         {
           "name": "X-API-Key",
-          "description": "Appalize API key (starts with apk_). Create one at https://app.appalize.com/settings#api",
-          "isRequired": true,
+          "description": "Appalize API key (starts with apk_), for clients without OAuth. OAuth clients leave it empty and sign in in the browser. Create a key at https://app.appalize.com/settings#api",
+          "isRequired": false,
           "isSecret": true
         }
       ]
